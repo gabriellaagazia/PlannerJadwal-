@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Planner Chat</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="bunny.css">
+</head>
+<body>
+  <header>
+    <div class="top">
+      <div>
+        <h1>Planner Kuliah</h1>
+        <p id="today"></p>
+      </div>
+      <details id="settings">
+        <summary>Atur tampilan</summary>
+        <div class="opts">
+          <div class="opt">
+            <span>Tampilan</span>
+            <div class="seg" data-key="view">
+              <button type="button" data-val="list">Daftar</button>
+              <button type="button" data-val="calendar">Kalender</button>
+              <button type="button" data-val="both">Keduanya</button>
+            </div>
+          </div>
+          <div class="opt">
+            <span>Posisi chat</span>
+            <div class="seg" data-key="chat">
+              <button type="button" data-val="left">Kiri</button>
+              <button type="button" data-val="right">Kanan</button>
+              <button type="button" data-val="bottom">Bawah</button>
+            </div>
+          </div>
+          <div class="opt">
+            <span>Kepadatan</span>
+            <div class="seg" data-key="density">
+              <button type="button" data-val="nyaman">Nyaman</button>
+              <button type="button" data-val="padat">Padat</button>
+            </div>
+          </div>
+          <div class="opt">
+            <span>Tampilkan</span>
+            <div class="seg">
+              <button type="button" data-toggle="showBio">Bio</button>
+              <button type="button" data-toggle="showChat">Chat</button>
+            </div>
+          </div>
+          <div class="opt">
+            <span>Warna</span>
+            <div class="seg-plain">
+              <input type="color" id="accent-input" aria-label="Warna aksen">
+              <button type="button" id="reset-layout" class="plain">Reset tampilan</button>
+            </div>
+          </div>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <div id="app" data-chat="right">
+    <div id="content">
+      <section id="bio" class="card" aria-label="Bio">
+        <div id="bio-view"></div>
+        <form id="bio-form" hidden>
+          <div class="grid2">
+            <label>Nama <input id="bf-name" maxlength="60"></label>
+            <label>Semester <input id="bf-semester" maxlength="2" inputmode="numeric"></label>
+            <label>Kampus <input id="bf-campus" maxlength="80"></label>
+            <label>Jurusan <input id="bf-major" maxlength="80"></label>
+          </div>
+          <label>Bio <textarea id="bf-bio" rows="3" maxlength="300"></textarea></label>
+          <div class="row">
+            <button type="submit">Simpan</button>
+            <button type="button" id="bf-cancel" class="plain">Batal</button>
+          </div>
+        </form>
+      </section>
+
+      <div id="views" data-view="both">
+        <section id="calendar" aria-label="Kalender">
+          <div class="cal-head">
+            <button type="button" id="cal-prev" class="plain" aria-label="Bulan sebelumnya">‹</button>
+            <h2 id="cal-title"></h2>
+            <button type="button" id="cal-today" class="plain">Hari ini</button>
+            <button type="button" id="cal-next" class="plain" aria-label="Bulan berikutnya">›</button>
+          </div>
+          <div id="cal-grid"></div>
+          <div id="day-detail"></div>
+        </section>
+
+        <section id="tasks" aria-label="Daftar tugas"></section>
+      </div>
+    </div>
+
+    <aside id="chat" aria-label="Chat">
+      <div id="log" aria-live="polite"></div>
+      <div id="chips"></div>
+      <form id="form">
+        <textarea id="input" rows="1" autocomplete="off" placeholder="Ketik di sini… (Shift+Enter = baris baru)"></textarea>
+        <button type="submit">Kirim</button>
+      </form>
+    </aside>
+  </div>
+
+  <script src="parser.js"></script>
+  <script src="app.js"></script>
+  <script src="bunny.js"></script>
+</body>
+</html>

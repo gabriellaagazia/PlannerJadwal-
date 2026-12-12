@@ -1,0 +1,114 @@
+/* bunny.css - kelinci lompat-lompat + sentuhan lucu. Hapus file ini + bunny.js kalau mau polos lagi. */
+
+#bunny {
+  position: fixed; left: 20px; bottom: 6px; z-index: 40;
+  width: 64px; height: 64px;
+  pointer-events: none;
+  transition: left .55s cubic-bezier(.3, .6, .5, 1);
+}
+#bunny[hidden] { display: none !important; }
+#bunny .flip { width: 100%; height: 100%; transform-origin: 50% 100%; }
+#bunny.left .flip { transform: scaleX(-1); }
+#bunny svg {
+  width: 100%; height: 100%; overflow: visible; cursor: pointer;
+  pointer-events: auto; transform-origin: 50% 100%;
+  filter: drop-shadow(0 3px 0 rgba(0, 0, 0, .08));
+}
+#bunny.hop svg { animation: bunny-hop .55s cubic-bezier(.3, .6, .5, 1); }
+#bunny.big svg { animation: bunny-big .8s cubic-bezier(.3, .6, .5, 1); }
+#bunny.spin svg { animation: bunny-spin .9s cubic-bezier(.3, .6, .5, 1); }
+#bunny.tilt svg { animation: bunny-tilt .9s ease-in-out; }
+#bunny.wave svg { animation: bunny-wave .9s ease-in-out; }
+#bunny.sleep svg { transform: scale(1.05, .84); }
+#bunny.sleep .eye { animation: none !important; transform: scaleY(.1); }
+#bunny.sleep .ear-l, #bunny.sleep .ear-r { animation: none !important; transform: rotate(18deg); }
+
+@keyframes bunny-hop {
+  0%   { transform: translateY(0) scale(1.08, .88); }
+  20%  { transform: translateY(0) scale(.94, 1.08); }
+  50%  { transform: translateY(-30px) scale(.96, 1.06) rotate(-4deg); }
+  80%  { transform: translateY(0) scale(1.08, .88) rotate(0); }
+  100% { transform: translateY(0) scale(1); }
+}
+@keyframes bunny-big {
+  0%   { transform: translateY(0) scale(1.1, .85); }
+  35%  { transform: translateY(-80px) scale(.92, 1.12) rotate(-10deg); }
+  60%  { transform: translateY(-80px) rotate(10deg); }
+  85%  { transform: translateY(0) scale(1.1, .85); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes bunny-spin {
+  0%   { transform: translateY(0) rotate(0) scale(1.08, .88); }
+  40%  { transform: translateY(-60px) rotate(180deg) scale(1); }
+  75%  { transform: translateY(-20px) rotate(360deg); }
+  100% { transform: translateY(0) rotate(360deg); }
+}
+@keyframes bunny-tilt {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-14deg) translateY(-4px); }
+  60% { transform: rotate(12deg) translateY(-4px); }
+}
+@keyframes bunny-wave {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  15% { transform: translateY(-14px) rotate(-12deg); }
+  35% { transform: translateY(0) rotate(10deg); }
+  55% { transform: translateY(-14px) rotate(-10deg); }
+  75% { transform: translateY(0) rotate(8deg); }
+}
+
+/* telinga goyang pelan saat diam */
+#bunny .ear-l, #bunny .ear-r { transform-box: fill-box; transform-origin: 50% 100%; }
+#bunny:not(.hop):not(.big):not(.sleep) .ear-l { animation: ear 3.2s ease-in-out infinite; }
+#bunny:not(.hop):not(.big):not(.sleep) .ear-r { animation: ear 3.2s ease-in-out .4s infinite; }
+@keyframes ear { 0%, 88%, 100% { transform: rotate(0); } 94% { transform: rotate(-9deg); } }
+
+/* kedip */
+#bunny .eye { animation: blink 4s infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+
+/* gelembung ucapan */
+#bunny .bubble {
+  position: absolute; left: 50%; bottom: 74px; transform: translateX(-50%) scale(.6);
+  background: #fff; color: #5a3b4a; border: 2px solid #f4b6c8; border-radius: 14px;
+  padding: 4px 10px; font-size: .78rem; font-weight: 600; white-space: nowrap;
+  opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s;
+}
+#bunny.left .bubble { transform: translateX(-50%) scale(.6) scaleX(1); }
+#bunny .bubble.show { opacity: 1; transform: translateX(-50%) scale(1); }
+#bunny .bubble::after {
+  content: ""; position: absolute; left: 50%; bottom: -7px; width: 10px; height: 10px;
+  background: #fff; border-right: 2px solid #f4b6c8; border-bottom: 2px solid #f4b6c8;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+/* hati melayang */
+.bunny-heart {
+  position: fixed; z-index: 41; pointer-events: none; font-size: 18px;
+  animation: heart 1.1s ease-out forwards;
+}
+@keyframes heart {
+  0% { opacity: 1; transform: translateY(0) scale(.6); }
+  100% { opacity: 0; transform: translateY(-70px) scale(1.2); }
+}
+
+/* sentuhan lucu lain */
+header h1::after { content: " 🐰"; display: inline-block; animation: wiggle 2.6s ease-in-out infinite; transform-origin: 70% 90%; }
+@keyframes wiggle { 0%, 80%, 100% { transform: rotate(0); } 85% { transform: rotate(-14deg); } 92% { transform: rotate(10deg); } }
+
+.card, .task, #chat, .day, .msg { border-radius: 18px; }
+.msg { border-radius: 18px 18px 18px 6px; }
+.msg.me { border-radius: 18px 18px 6px 18px; }
+.task { transition: transform .15s; }
+.task:hover { transform: translateY(-2px) rotate(-.3deg); }
+.task input[type=checkbox]:checked { animation: pop .3s; }
+@keyframes pop { 50% { transform: scale(1.4); } }
+.group h2::before { content: "🥕 "; }
+.group.late h2::before { content: "💨 "; }
+
+/* kasih ruang di bawah supaya kelinci nggak nutupin konten terakhir */
+body { padding-bottom: 56px; }
+
+@media (prefers-reduced-motion: reduce) {
+  #bunny, #bunny svg, #bunny .ear-l, #bunny .ear-r, #bunny .eye, header h1::after { animation: none !important; transition: none !important; }
+}
