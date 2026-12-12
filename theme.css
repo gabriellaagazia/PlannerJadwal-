@@ -1,0 +1,11 @@
+/* theme.css - pilihan mode terang / gelap / otomatis (ikut HP). */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #12151b; --card: #1b2029; --text: #e8ebf1; --muted: #8b95a7; --line: #2a3140;
+  --accent: #6f93ff; --late: #ff7a72; --high: #ff7a72; --low: #8dc28d;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f6f7f9; --card: #ffffff; --text: #1c2330; --muted: #6b7587; --line: #e3e6ec;
+  --accent: #3b6df0; --late: #d6453d; --high: #d6453d; --low: #5b8a5b;
+}
