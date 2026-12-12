@@ -15,7 +15,7 @@ const ACCENTS = {
 
 const DEFAULT_SETTINGS = {
   view: 'both',        // list | calendar | both
-  chat: 'right',       // left | right | bottom
+  chat: 'right',       // left | right | top | bottom
   density: 'nyaman',   // nyaman | padat
   accent: '#3b6df0',
   showBio: true,
@@ -51,7 +51,7 @@ Kalender:
 
 Tampilan:
 • tampilan daftar / kalender / keduanya
-• chat di kiri / kanan / bawah
+• chat di kiri / kanan / atas / bawah
 • tampilan padat / nyaman
 • warna biru / hijau / ungu / #ff8800
 • sembunyikan bio, tampilkan bio
@@ -412,7 +412,7 @@ function render() {
 
 /* ---------- logika perintah chat ---------- */
 const NAMA_VIEW = { list: 'daftar', calendar: 'kalender', both: 'daftar + kalender' };
-const NAMA_POS = { left: 'kiri', right: 'kanan', bottom: 'bawah' };
+const NAMA_POS = { left: 'kiri', right: 'kanan', top: 'atas', bottom: 'bawah' };
 const NAMA_FIELD = { name: 'Nama', campus: 'Kampus', major: 'Jurusan', semester: 'Semester', bio: 'Bio' };
 
 function handle(text) {

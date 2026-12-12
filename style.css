@@ -265,3 +265,8 @@ body[data-density="padat"] .avatar { width: 40px; height: 40px; font-size: 1.05r
 
 #input { resize: none; font-family: inherit; line-height: 1.4; max-height: 160px; overflow-y: auto; }
 .msg { overflow-wrap: anywhere; }
+
+/* ---------- posisi chat: atas ---------- */
+#app[data-chat="top"] { grid-template-columns: minmax(0, 1fr); }
+#app[data-chat="top"] #chat { order: -1; position: static; height: 300px; }
+@media (max-width: 800px) { #app[data-chat="top"] #chat { height: 260px; } }

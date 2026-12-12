@@ -20,7 +20,7 @@ const KATEGORI = [
 
 // Pemetaan kata perintah tampilan/bio ke nilai pengaturan.
 const VIEW_MAP = { daftar: 'list', list: 'list', kalender: 'calendar', calendar: 'calendar', keduanya: 'both', semua: 'both', both: 'both' };
-const POS_MAP = { kiri: 'left', kanan: 'right', bawah: 'bottom' };
+const POS_MAP = { kiri: 'left', kanan: 'right', atas: 'top', bawah: 'bottom' };
 const FIELD_MAP = { kampus: 'campus', universitas: 'campus', jurusan: 'major', prodi: 'major', semester: 'semester' };
 
 // Kata yang diabaikan saat mencari tugas (untuk selesai/hapus/pindah).
@@ -161,7 +161,7 @@ function parseCommand(raw, now = new Date()) {
   if ((m = text.match(/^(?:tampilan|tampilkan|mode|lihat|view)\s+(daftar|list|kalender|calendar|keduanya|semua|both)$/i))) {
     return { type: 'layout', key: 'view', value: VIEW_MAP[m[1].toLowerCase()] };
   }
-  if ((m = text.match(/^chat\s+(?:di\s+)?(kiri|kanan|bawah)$/i))) {
+  if ((m = text.match(/^chat\s+(?:di\s+)?(kiri|kanan|atas|bawah)$/i))) {
     return { type: 'layout', key: 'chat', value: POS_MAP[m[1].toLowerCase()] };
   }
   if ((m = text.match(/^(?:tampilan|mode)\s+(padat|nyaman)$/i))) {

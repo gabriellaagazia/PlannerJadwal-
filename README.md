@@ -27,7 +27,7 @@ Data tersimpan di `localStorage` browser, jadi aman walau tab ditutup. Data tida
 
 **Atur layout (tombol "Atur tampilan" di kanan atas, atau lewat chat)**
 - Tampilan: daftar / kalender / keduanya → `tampilan kalender`
-- Posisi chat: kiri / kanan / bawah → `chat di bawah`
+- Posisi chat: kiri / kanan / atas / bawah → `chat di atas`
 - Kepadatan: nyaman / padat → `tampilan padat`
 - Tampilkan/sembunyikan bio dan chat → `sembunyikan bio`
 - Warna aksen → `warna hijau` atau `warna #ff8800`
